@@ -21,6 +21,9 @@ android {
 
     buildTypes {
         release {
+            // Debug-signing makes CI APK installable without a separate release keystore.
+            // For Play/store distribution, replace with a real release signingConfig via secrets.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
